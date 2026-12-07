@@ -1,0 +1,122 @@
+---
+title: Ask a teammate
+description: After a search miss, route a question to the right teammate in Slack, wait for or poll the reply, follow up, and capture the answer.
+---
+
+When the knowledge base doesn't have an answer, ask a person. `ask_team` is Halyard's built-in human-in-the-loop: it routes the question to the right teammate in Slack and returns their reply as new evidence for the agent. The agent then searches for relevant organizational knowledge and writes one normal, cited answer rather than forwarding the human reply as the final response. Ask only after a real [search](/workflows/search) miss — not as a first move.
+
+This page is a rule you write for your agent. For how routing picks a person, see [Your team & routing](/concepts/team-and-routing).
+
+## When to ask, when not to {#when-to-ask-when-not-to}
+
+Ask a human when:
+
+- A focused `search_knowledge` (with the retry-with-fewer-filters habit) genuinely returned nothing.
+- The decision is judgment, preference, or undocumented context a human holds.
+
+Don't ask when:
+
+- The answer is in the codebase, the docs, or a knowledge entry you haven't searched for yet.
+- You're asking to confirm something you can verify yourself.
+
+## The sequence {#the-sequence}
+
+1. **See who's available.** [`list_team`](/reference/tools) shows your teammates, their roles, and skills so you can target the question.
+
+   ```
+   list_team(role?, skill?, available_only?)
+   ```
+
+   ```json
+   {
+     "members": [
+       {
+         "name": "David Kim",
+         "roles": ["engineer"],
+         "skills": ["React", "TypeScript", "Accessibility"],
+         "availability": "ONLINE"
+       },
+       {
+         "name": "James Okonkwo",
+         "roles": ["architect", "engineer"],
+         "skills": ["System Design", "Cloud Architecture", "Security"],
+         "availability": "ONLINE"
+       }
+     ]
+   }
+   ```
+
+   Roles are stored lowercase (`engineer`, `pm`, `architect`); skills are Title-Case domains (`React`, `System Design`). Filter by `role` to ask a category, `skill` to ask a specialist.
+
+2. **Ask.** [`ask_team`](/reference/tools) sends the question. Target it with `role` or `skill` so it reaches the right person; let Halyard pick the individual.
+
+   ```
+   ask_team(prompt, role?, skill?, force_human?, options?, conversation_id?)
+   ```
+
+   ```text
+   ask_team(
+     prompt: "We're choosing between per-user OAuth and domain-wide sync for calendar import. Which did we land on, and why?",
+     skill: "System Design"
+   )
+   ```
+
+3. **Handle the return.** `ask_team` returns a discriminated union — branch on it:
+   - **Resolved from the knowledge base.** Halyard checked the KB first and the question had an answer. You get the answer back immediately and no human was interrupted. Use it; you're done. (Pass `force_human: true` only when you specifically need a person despite a KB match.)
+   - **Pending a human.** No KB answer, so it routed to Slack. You get a `conversation_id` and a `pending` status. Move to step 4.
+
+4. **Get the reply.** Use [`check_response`](/reference/tools) with the `conversation_id`. Pass `wait: true` to block for the reply instead of polling.
+
+   ```
+   check_response(conversation_id, wait?)
+   ```
+
+   ```text
+   check_response(conversation_id: "…", wait: true)
+   ```
+
+   <Note>
+   A blocking wait returns within **55 seconds maximum**, then comes back whether or not the teammate has replied. If the status is still pending, do other work and call `check_response` again later — don't spin in a tight loop.
+   </Note>
+
+5. **Synthesize the answer.** Treat the returned human reply as evidence, not ready-to-forward copy. Search the knowledge base for relevant supporting or conflicting information, then answer in the normal assistant voice. Lead with where the answer came from ("Spoke to Ada — …"), summarize the reply matter-of-factly instead of pasting it, fold in relevant knowledge entries by title where they add something, and surface disagreements rather than hiding them. A knowledge-base miss is normal here — that's why a human was asked — so an answer with nothing to cite is still a good answer. Slack-originated asks perform this resumed agent turn automatically; MCP hosts resume when the tool returns and must follow the same rule.
+
+6. **Follow up if needed.** Send more context or a clarifying question into the same thread with [`reply_to_expert`](/reference/tools).
+
+   ```
+   reply_to_expert(conversation_id, message)
+   ```
+
+   The wait begins after the follow-up message, so an older teammate reply cannot satisfy it. If a new
+   reply arrives, treat it as evidence and repeat the search-and-synthesize step above.
+
+7. **Capture the answer.** When the reply changes what you do, file it with [`summarize_conversation`](/reference/tools) so it becomes searchable knowledge. This step is not optional — see [Capture what you learn](/workflows/capture).
+
+   ```
+   summarize_conversation(conversation_id, question, answer, source_url?, source_provider?)
+   ```
+
+## The agent rule {#the-agent-rule}
+
+```text
+Ask a human only after a genuine search_knowledge miss.
+
+1. list_team(role|skill) to see who can answer; target the question.
+2. ask_team(prompt, role|skill). Branch on the return:
+   - Resolved from the knowledge base -> use the answer, you're done.
+   - Pending a human -> you get a conversation_id; continue.
+3. check_response(conversation_id, wait: true). The wait returns in <=55s; if still
+   pending, do other work and poll again later. Never tight-loop.
+4. On a human reply, search_knowledge for relevant context. Synthesize one normal
+   answer that attributes the teammate's response, cites relevant entries, and surfaces conflicts.
+5. reply_to_expert(conversation_id, message) to add context or clarify.
+6. When the answer changes what you do, summarize_conversation(conversation_id,
+   question, answer) so the next agent finds it. Always capture.
+```
+
+## In practice {#in-practice}
+
+- [Search before you ask](/workflows/search) — the step that comes first.
+- [Capture what you learn](/workflows/capture) — turning the answer into reusable knowledge.
+- [Your team & routing](/concepts/team-and-routing) — how roles, skills, and availability decide who's asked.
+- [Tool reference](/reference/tools) — full signatures.

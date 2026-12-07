@@ -1,0 +1,72 @@
+---
+title: Plans & limits
+description: What each workspace band includes, which limits are enforced, and what happens when you hit one.
+---
+
+Halyard is one flat monthly price per workspace, sized by company headcount, with unlimited human members on every plan. This page is the precise version of the [pricing page](https://usehalyard.ai/pricing): which numbers are hard limits, which are fair-use guides, and exactly what your agents and teammates see when a limit is reached.
+
+## The bands {#the-bands}
+
+|                              | Free             | Team                | Growth               | Business                        |
+| ---------------------------- | ---------------- | ------------------- | -------------------- | ------------------------------- |
+| Price                        | $0               | $449/mo · $4,548/yr | $999/mo · $10,188/yr | from $2,499/mo, billed annually |
+| Sized for                    | up to 10 people  | up to 25            | up to 100            | 100–250                         |
+| Source connectors            | **2**            | all                 | all                  | all + custom/API ingestion      |
+| Graph history in search      | **last 90 days** | full                | full                 | full                            |
+| Agent queries / month        | **2,500**        | 25,000              | 100,000              | 500,000                         |
+| Teammate resolutions / month | **10**           | included            | included             | included                        |
+| Human members                | unlimited        | unlimited           | unlimited            | unlimited                       |
+
+Bold cells are enforced. Everything else is a fair-use guide.
+
+## What is enforced, and how {#what-is-enforced-and-how}
+
+Only the **Free** plan has hard limits. Paid plans are never cut off: if a paid workspace runs far past its included agent queries or band size, that is a conversation with us, not a paused product.
+
+### Source connectors (Free: 2) {#source-connectors-free-2}
+
+A source connector is an org-level integration that feeds the knowledge graph: your Slack workspace, and one connection each for GitHub, Notion, Linear, ClickUp and Atlassian. Personal account links (your own GitHub, calendar or Notion identity, used for attribution) never count.
+
+When a Free workspace already has two connectors, connecting a third stops before you leave for the provider. Settings → Integrations shows the limit with an upgrade link. Re-authorising a connector you already have is always allowed.
+
+### Graph history (Free: last 90 days) {#graph-history-free-last-90-days}
+
+Search — in the app, in Haly, and through the MCP `search_knowledge` and `list_knowledge` tools — only returns entries created in the last 90 days. **Nothing is deleted.** Older entries stay in your workspace and come back into search the moment you upgrade. Search responses tell your agent how many matching entries were outside the window (`excluded_by_plan`), so it can say so instead of guessing.
+
+### Agent queries (Free: 2,500 per calendar month, UTC) {#agent-queries-free-2500-per-calendar-month-utc}
+
+Every MCP tool call counts as one agent query, on every plan; the count is on Settings → Billing. On Free:
+
+- at **80%** every tool response carries a plan notice so the agent (and the person reading along) knows the cap is close;
+- at **100%** tool calls return `plan_limit_reached` with an upgrade hint instead of running. A few tools that let an in-flight expert conversation finish (`whoami`, `check_response`, `get_conversation`, `reply_to_expert`, `close_conversation`) keep working.
+
+The counter resets on the first of the month.
+
+### Teammate resolutions (Free: 10 per calendar month) {#teammate-resolutions-free-10-per-calendar-month}
+
+A resolution is an `ask_team` question routed to a human. Questions the knowledge base answers itself, and repeats of a question asked in the last five minutes, are free. Past ten, `ask_team` returns `plan_limit_reached`; the knowledge-base answer path keeps working.
+
+### Band size (all plans: a nudge, never a block) {#band-size-all-plans-a-nudge-never-a-block}
+
+Bands are sized by headcount as a fair-use guide. When your active members pass 80% of your band, Settings → Billing shows a notice with the next band; past 100% the notice gets louder. Nobody is ever prevented from joining a workspace.
+
+## The error your agent sees {#the-error-your-agent-sees}
+
+Every enforced limit returns the same shape, as HTTP `402` from the API and as an `isError` tool result over MCP:
+
+```json
+{
+  "error": "plan_limit_reached",
+  "limit": "connectors | history | agent_queries | expert_resolutions",
+  "planId": "free",
+  "planName": "Free",
+  "used": 2500,
+  "max": 2500,
+  "upgradeTo": "team-2026",
+  "message": "Free includes 2,500 agent queries a month and this workspace has used 2,500 so far this month. Upgrade in Settings → Billing to keep going."
+}
+```
+
+## Annual billing {#annual-billing}
+
+Growth and Business can be bought monthly or annually from Settings → Billing (an admin action). Annual is about 15% off the monthly price. Existing subscriptions are never changed without you: a price change on the pricing page applies to new checkouts only.

@@ -1,0 +1,100 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Halyard",
+  "description": "Connect AI agents to Halyard over MCP, route questions to the right teammate, and turn answers into reusable organizational knowledge.",
+  "colors": {
+    "primary": "#8B6914",
+    "light": "#FDE047",
+    "dark": "#8B6914"
+  },
+  "logo": {
+    "light": "/halyard-docs-logo-light.svg",
+    "dark": "/halyard-docs-logo-dark.svg"
+  },
+  "favicon": "/favicon.svg",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Start here",
+        "pages": ["index", "getting-started/quickstart", "getting-started/setup-workspace"]
+      },
+      {
+        "group": "Connect an agent",
+        "pages": [
+          "connect-agent/overview",
+          "connect-agent/claude-code",
+          "connect-agent/claude-desktop",
+          "connect-agent/codex",
+          "connect-agent/cursor",
+          "connect-agent/opencode",
+          "connect-agent/other-clients",
+          "connect-agent/cli"
+        ]
+      },
+      {
+        "group": "Connect your sources",
+        "pages": [
+          "connect-sources/overview",
+          "connect-sources/slack",
+          "connect-sources/github",
+          "connect-sources/linear",
+          "connect-sources/clickup",
+          "connect-sources/google-calendar"
+        ]
+      },
+      {
+        "group": "Core concepts",
+        "pages": [
+          "concepts/how-halyard-works",
+          "concepts/knowledge-vs-events",
+          "concepts/knowledge-graph",
+          "concepts/team-and-routing",
+          "concepts/inbox-triage",
+          "concepts/people-and-companies"
+        ]
+      },
+      {
+        "group": "Workflows",
+        "pages": [
+          "workflows/search",
+          "workflows/ask-a-teammate",
+          "workflows/capture",
+          "workflows/review-inbox",
+          "workflows/catch-up",
+          "workflows/agent-instructions"
+        ]
+      },
+      {
+        "group": "Reference",
+        "pages": [
+          "reference/mcp-server",
+          "reference/tools",
+          "reference/enums",
+          "reference/troubleshooting",
+          "reference/plans-and-limits"
+        ]
+      },
+      {
+        "group": "Changelog",
+        "pages": ["changelog"]
+      }
+    ]
+  },
+  "navbar": {
+    "primary": {
+      "type": "button",
+      "label": "Open Halyard",
+      "href": "https://app.usehalyard.ai"
+    }
+  },
+  "api": {
+    "playground": {
+      "display": "simple",
+      "proxy": false
+    }
+  },
+  "contextual": {
+    "options": ["copy", "view", "chatgpt", "claude"]
+  }
+}

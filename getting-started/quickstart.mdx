@@ -1,0 +1,92 @@
+---
+title: Quickstart
+description: Connect one AI client to Halyard and run the full search-ask-capture loop in under five minutes.
+---
+
+By the end of this you'll have one AI client connected to Halyard and an agent that can search the knowledge base, ask a teammate, and capture the answer.
+
+This is the path for connecting an agent. It assumes a Halyard workspace already exists with Slack connected and at least one teammate added — if you own that setup, do [Set up your workspace](/getting-started/setup-workspace) first.
+
+## Connect a client {#connect-a-client}
+
+You have two ways to point a client at Halyard. Pick one.
+
+#### Option A — Halyard CLI (fastest for a repo) {#option-a--halyard-cli-fastest-for-a-repo}
+
+From the root of a repository, run:
+
+```bash
+pnpm dlx @halyard/cli init
+```
+
+The CLI writes MCP config for the AI clients it detects (Claude Code, Cursor, Codex). It does not start the OAuth flow itself — restart or reload the client afterward and it will prompt you to authorize.
+
+#### Option B — Remote MCP server (any client) {#option-b--remote-mcp-server-any-client}
+
+For any client that supports a remote HTTP MCP server, add this block to its MCP config:
+
+```json
+{
+  "mcpServers": {
+    "halyard": {
+      "type": "http",
+      "url": "https://mcp.usehalyard.ai"
+    }
+  }
+}
+```
+
+## Authorize {#authorize}
+
+Start or reload the client. On first connection it opens an OAuth flow in your browser. Sign in at [app.usehalyard.ai](https://app.usehalyard.ai) and grant the client access. After authorizing, the client calls Halyard tools as your user, in your organization.
+
+## Verify {#verify}
+
+Ask the agent to run `whoami`. A healthy response identifies your user and organization and lists what's connected:
+
+```json
+{
+  "status": "success",
+  "user": {
+    "email": "you@acme.com",
+    "name": "Jordan Lee",
+    "accessRole": "ADMIN",
+    "roles": ["product manager"]
+  },
+  "organization": { "name": "Acme", "slug": "acme", "memberCount": 8 },
+  "connections": {
+    "channels": [{ "type": "SLACK", "verified": true }],
+    "integrations": [{ "provider": "github", "name": "GitHub installation 1234567" }],
+    "linked_accounts": [{ "provider": "slack" }, { "provider": "github" }]
+  },
+  "authenticated_via": { "type": "oauth", "clientName": "Claude" }
+}
+```
+
+If `whoami` fails, the bearer token usually isn't reaching the server — see [Troubleshooting](/reference/troubleshooting).
+
+## Run the loop {#run-the-loop}
+
+Now exercise the full loop in one prompt. Ask the agent:
+
+```text
+Search Halyard for prior decisions about how we ingest calendar data. If
+nothing useful turns up, ask an engineer who knows the area, then summarize
+whatever answer you get back into Halyard.
+```
+
+The expected tool sequence is:
+
+1. `search_knowledge` — checks the knowledge base first.
+2. `ask_team` — only on a miss; routes the question to a matching teammate in Slack. (If the knowledge base already holds the answer above the similarity threshold, this step returns it directly instead of paging a human.)
+3. `summarize_conversation` — writes the answer back as a knowledge entry for the next agent.
+
+<Tip>
+If the agent skips `search_knowledge` and jumps straight to asking a person, tighten its project instructions. Human attention is for unresolved judgment, not repeat lookups — see [Make agents use Halyard well](/workflows/agent-instructions).
+</Tip>
+
+## Next {#next}
+
+- [Pick your client](/connect-agent/overview) — exact config for Claude Code, Codex, Cursor, and more.
+- [How Halyard works](/concepts/how-halyard-works) — the loop and knowledge-base-first resolution explained.
+- [Search before you ask](/workflows/search) — the habit that makes the loop pay off.

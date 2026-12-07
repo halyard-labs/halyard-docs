@@ -1,0 +1,52 @@
+---
+title: Claude desktop app
+description: Add the Halyard plugin to the Claude desktop app (Cowork) through the Customize panel — sync the marketplace from a repository, then enable the plugin and connect its tools.
+---
+
+This is the point-and-click path for the **Claude desktop app** (Cowork / Claude Code on the desktop). Instead of running `/plugin` commands, you add Halyard's marketplace and enable the plugin from the **Customize** panel. For developers who prefer to wire up a single client through the UI.
+
+<Note>
+**Prefer the CLI?**
+
+If you're connecting Claude Code from the terminal, use the [`/plugin` install or `claude mcp add`](/connect-agent/claude-code) flow instead — it's the same plugin, registered from the command line.
+</Note>
+
+## 1. Open Connectors, then Customize {#1-open-connectors-then-customize}
+
+Open **Settings → Connectors**. Connectors now live under **Customize** — follow the link there to browse, connect, and manage plugins.
+
+![Settings → Connectors, with the notice that connectors have moved to Customize](/images/claude-desktop-connectors-moved.png)
+
+## 2. Add the marketplace from a repository {#2-add-the-marketplace-from-a-repository}
+
+In **Customize → Connectors**, click the **+** to add a marketplace, then choose **Add from a repository** to sync a plugin marketplace from a GitHub repository.
+
+![Add marketplace dialog showing the "Add from a repository" option](/images/claude-desktop-add-marketplace-source.png)
+
+Enter Halyard's marketplace repository as the URL and click **Sync**:
+
+```text
+halyard-labs/claude-plugin-marketplace
+```
+
+![Add marketplace dialog with the Halyard marketplace repo entered in the URL field](/images/claude-desktop-add-marketplace-url.png)
+
+## 3. Enable the Halyard plugin and connect its tools {#3-enable-the-halyard-plugin-and-connect-its-tools}
+
+The **Halyard** plugin now appears under **Personal plugins**. Make sure it's toggled on, then open its **Connectors** tab and connect each tool so Claude can use it — including the `org-kb` connector that routes questions to a human and captures the answer.
+
+![Halyard plugin page in Customize, showing the Connectors tab with the org-kb connector](/images/claude-desktop-halyard-plugin.png)
+
+## Authorize {#authorize}
+
+The first time Claude calls a Halyard tool, it opens a browser to authorize against your Halyard account. Approve it once; the bearer token is then attached to every request.
+
+## Verify {#verify}
+
+Ask the agent to identify you and run a search:
+
+```text
+Use Halyard to tell me who I am, then search the knowledge base for our most recent decision.
+```
+
+Expect a `whoami` call returning your user and organization, followed by a `search_knowledge` call. If the tools do not appear, see [Troubleshooting](/reference/troubleshooting).

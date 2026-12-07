@@ -1,0 +1,52 @@
+---
+title: OpenCode
+description: Connect OpenCode to Halyard over MCP with a manual opencode.json entry and an auth command.
+---
+
+This connects OpenCode to the Halyard MCP server so the agent can search knowledge, ask teammates, and capture answers. For developers wiring up a single client.
+
+<Warning>
+The Halyard CLI does not scaffold OpenCode yet. Configure it manually with the steps below.
+</Warning>
+
+<Note>
+**Official docs**
+
+- [OpenCode MCP servers docs](https://open-code.ai/en/docs/mcp-servers)
+</Note>
+
+## Configure {#configure}
+
+Add the Halyard server to your `opencode.json`:
+
+```json opencode.json
+{
+  "mcp": {
+    "halyard": {
+      "type": "remote",
+      "url": "https://mcp.usehalyard.ai",
+      "enabled": true
+    }
+  }
+}
+```
+
+## Authorize {#authorize}
+
+Authorize the server with OpenCode's auth command:
+
+```bash
+opencode mcp auth halyard
+```
+
+This opens a browser to authorize against your Halyard account. Approve it once; the bearer token is then attached to every request.
+
+## Verify {#verify}
+
+Ask the agent to identify you and run a search:
+
+```text
+Use Halyard to tell me who I am, then search the knowledge base for our most recent decision.
+```
+
+Expect a `whoami` call returning your user and organization, followed by a `search_knowledge` call. If the tools do not appear, see [Troubleshooting](/reference/troubleshooting).

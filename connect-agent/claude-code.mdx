@@ -1,0 +1,67 @@
+---
+title: Claude Code
+description: Connect Claude Code to Halyard over MCP, either with the Halyard plugin or a direct remote-server registration, and roll it out across a repo.
+---
+
+This connects Claude Code to the Halyard MCP server so the agent can search knowledge, ask teammates, and capture answers. For developers wiring up a single client.
+
+<Note>
+**Official docs**
+
+- [Claude Code MCP docs](https://code.claude.com/docs/en/mcp)
+</Note>
+
+## Configure {#configure}
+
+There are two ways to register Halyard. The plugin also installs Halyard's prompt rules; the direct registration is the minimal MCP-only path.
+
+#### With the plugin {#with-the-plugin}
+
+Add Halyard's marketplace and install the plugin from inside Claude Code:
+
+```text
+/plugin marketplace add halyard-labs/claude-plugin-marketplace
+/plugin install halyard@halyard-labs
+```
+
+Using the Claude desktop app (Cowork) instead of the terminal? Add the same plugin through the UI — see [Claude desktop app](/connect-agent/claude-desktop).
+
+#### Manual config {#manual-config}
+
+Register the remote server directly:
+
+```bash
+claude mcp add --transport http halyard https://mcp.usehalyard.ai
+```
+
+## Roll it out across a repo {#roll-it-out-across-a-repo}
+
+To make Halyard available to everyone who opens a repo, commit a `.claude/settings.json` that enables the plugin and declares the marketplace it comes from:
+
+```json .claude/settings.json
+{
+  "enabledPlugins": ["halyard@halyard-labs"],
+  "extraKnownMarketplaces": {
+    "halyard-labs": {
+      "source": {
+        "source": "github",
+        "repo": "halyard-labs/claude-plugin-marketplace"
+      }
+    }
+  }
+}
+```
+
+## Authorize {#authorize}
+
+The first time the agent calls a Halyard tool, Claude Code opens a browser to authorize against your Halyard account. Approve it once; the bearer token is then attached to every request.
+
+## Verify {#verify}
+
+Ask the agent to identify you and run a search:
+
+```text
+Use Halyard to tell me who I am, then search the knowledge base for our most recent decision.
+```
+
+Expect a `whoami` call returning your user and organization, followed by a `search_knowledge` call. If the tools do not appear, see [Troubleshooting](/reference/troubleshooting).

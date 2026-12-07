@@ -1,0 +1,137 @@
+---
+title: Enums & filters
+description: Every enum value and shared filter used by Halyard's MCP tools.
+---
+
+Canonical values for the enums and shared filters referenced across the [tool reference](/reference/tools). Tool rows link here rather than repeat these tables.
+
+## Entry types {#entry-types}
+
+The lens applied to a knowledge entry (`entry_type` / `type`). Types are lenses on one entry table, not separate schemas — see [Knowledge entries & the graph](/concepts/knowledge-graph).
+
+| Value         | Meaning                                                                                                                                                                                                                                                                                                                        |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `WORK_OUTPUT` | A completed piece of work (default for `summarize_work`).                                                                                                                                                                                                                                                                      |
+| `DECISION`    | A choice the org made and why.                                                                                                                                                                                                                                                                                                 |
+| `PROCESS`     | A repeatable procedure a reader can follow again — a how-to, runbook, or convention. A record of steps performed once is `WORK_OUTPUT`.                                                                                                                                                                                        |
+| `CONTEXT`     | Background that explains other entries.                                                                                                                                                                                                                                                                                        |
+| `CONTACT`     | A person record (one paired with every user).                                                                                                                                                                                                                                                                                  |
+| `COMPANY`     | An organization record.                                                                                                                                                                                                                                                                                                        |
+| `WORK_STREAM` | A named piece of work that repos, projects, channels and branches roll up to — the "what" behind resourcing and R&D attribution. Any member creates a project stream with `upsert_knowledge`; R&D projects and activities are admin-only. Read with `list_work_streams` / `get_work_stream`, never minted by `summarize_work`. |
+
+## Lifecycle {#lifecycle}
+
+Where an entry sits in its review lifecycle.
+
+| Value      | Meaning                                                                             |
+| ---------- | ----------------------------------------------------------------------------------- |
+| `INBOX`    | Captured, awaiting review (where `summarize_work` / `summarize_conversation` land). |
+| `FILED`    | Accepted into the knowledge base.                                                   |
+| `ARCHIVED` | Retired from active results.                                                        |
+
+## Relation types {#relation-types}
+
+Edges in the knowledge graph, traversed by `explore_knowledge` (`types` filter). Auto-discovered between entries.
+
+| Value          | Meaning                                                         |
+| -------------- | --------------------------------------------------------------- |
+| `RELATED_TO`   | General association.                                            |
+| `SUPERSEDES`   | This entry replaces another (the older one is `is_superseded`). |
+| `DERIVED_FROM` | This entry was produced from another.                           |
+| `REFERENCES`   | This entry cites another.                                       |
+| `WORKS_AT`     | Links a `CONTACT` to a `COMPANY`.                               |
+
+## Conversation status {#conversation-status}
+
+Status of an `ask_team` conversation (returned by `ask_team`, `check_response`, `get_conversation`).
+
+| Value       | Meaning                                 |
+| ----------- | --------------------------------------- |
+| `PENDING`   | Created, not yet delivered.             |
+| `NOTIFIED`  | Delivered to the teammate (over Slack). |
+| `ACTIVE`    | Teammate engaged; exchange in progress. |
+| `CLOSED`    | Ended (e.g. via `close_conversation`).  |
+| `EXPIRED`   | Timed out with no reply.                |
+| `CANCELLED` | Withdrawn before completion.            |
+
+## Availability {#availability}
+
+Teammate availability on `list_team` members.
+
+| Value    | Meaning               |
+| -------- | --------------------- |
+| `ONLINE` | Available.            |
+| `AWAY`   | Not currently active. |
+| `DND`    | Do not disturb.       |
+
+<Note>
+**Model only — not in the UI yet**
+
+Availability exists in the data model and is returned by `list_team`, but it is **not surfaced in the web UI** today. Do not rely on it for routing decisions.
+</Note>
+
+## Search mode {#search-mode}
+
+The `mode` parameter on `search_knowledge`.
+
+| Value      | Meaning                                   |
+| ---------- | ----------------------------------------- |
+| `hybrid`   | Semantic + keyword combined. **Default.** |
+| `semantic` | Vector similarity only.                   |
+| `keyword`  | Literal term matching only.               |
+
+`threshold` (similarity floor on `search_knowledge`) defaults to **`0.55`**. Lower it to widen recall; raise it to tighten precision.
+
+## `author` {#author}
+
+The `author` filter (`search_knowledge`, `list_knowledge`, `list_events`, `get_user_profile`).
+
+| Value       | Meaning                                                 |
+| ----------- | ------------------------------------------------------- |
+| `me`        | The authorized caller (resolved from the bearer token). |
+| `<user_id>` | A specific user's UUID.                                 |
+
+## `since` {#since}
+
+Time-window filter accepted by `search_knowledge`, `list_knowledge`, `list_events`, and `get_user_profile`. (`list_knowledge` / `list_events` also accept `until`.)
+
+| Form     | Examples                          |
+| -------- | --------------------------------- |
+| Keyword  | `today`, `yesterday`, `this week` |
+| Relative | `7d`, `30d`, `90d`                |
+| Absolute | ISO date, e.g. `2026-06-01`       |
+
+## Work-event types {#work-event-types}
+
+The `eventType` filter on `list_events` / `list_knowledge`. Provider-specific; sample values:
+
+| Value                          | Source          |
+| ------------------------------ | --------------- |
+| `pull_request_opened`          | GitHub          |
+| `pull_request_merged`          | GitHub          |
+| `pull_request_review_approved` | GitHub          |
+| `task_created`                 | ClickUp         |
+| `task_status_updated`          | ClickUp         |
+| `issue_created`                | Linear or Jira  |
+| `issue_status_changed`         | Linear or Jira  |
+| `issue_completed`              | Linear or Jira  |
+| `issue_reopened`               | Linear or Jira  |
+| `issue_deleted`                | Linear          |
+| `calendar_event_scheduled`     | Google Calendar |
+
+This is a representative sample, not the full set — new event types appear as sources emit them. Work events are an episodic ledger and are **not** semantically searchable; use `list_events`, not `search_knowledge`.
+
+## Roles & skills {#roles--skills}
+
+`role` and `skill` filter [`ask_team`](/reference/tools#teammates--conversations) and [`list_team`](/reference/tools#teammates--conversations).
+
+| Field   | Stored shape                                                                                 | Notes                                                                               |
+| ------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `role`  | Lowercase free text — e.g. `engineer`, `pm`, `architect`, `devops`, `product manager`        | The web UI offers a preset list, but stored values are free-form lowercase strings. |
+| `skill` | Title-Case domain names — e.g. `React`, `System Design`, `Product Strategy`, `Accessibility` | Free text. The UI offers presets; match real stored shape when filtering.           |
+
+<Note>
+**Match the stored shape**
+
+Roles are lowercase free text; skills are Title-Case free-text domains. The UI presets are a convenience, not a closed enum — over-constraining `role` + `skill` is the most common reason `ask_team` finds no one. See [Troubleshooting](/reference/troubleshooting#ask_team-finds-no-one).
+</Note>

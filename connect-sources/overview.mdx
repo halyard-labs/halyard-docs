@@ -1,0 +1,43 @@
+---
+title: Connect your sources
+description: What Halyard ingests from your tools, how each source connects, and whether it produces searchable knowledge or episodic work events.
+sidebarTitle: Source overview
+---
+
+A source is a system Halyard ingests from. Connecting one tells Halyard where your team's work happens so it can fill the knowledge layer without anyone maintaining a separate wiki. You connect sources in the Halyard app under **Settings → Integrations** — this is org setup in the web UI, not MCP client config.
+
+Before you connect anything, know the one distinction that decides what a source is good for.
+
+## Knowledge vs work events {#knowledge-vs-work-events}
+
+Halyard stores two kinds of memory, and a source produces one or the other:
+
+- **Knowledge** is searchable, narrative, and summarized — past decisions, answers, and work outputs an agent can find with a semantic query. Slack produces knowledge (captured teammate answers) and routes questions to humans.
+- **Work events** are an episodic metrics ledger — "PR #457 merged", "issue moved to In Progress", "calendar event created". They are **not** semantically searchable; you list and filter them by type, author, and time. GitHub, Linear, ClickUp, and Google Calendar all produce work events.
+
+If you connect a source expecting your agents to _search_ its contents, check this column first. A merged PR or a calendar invite is a work event — it shows up in activity feeds and delivery metrics, not in a knowledge search. See [Knowledge vs work events](/concepts/knowledge-vs-events) for the full model.
+
+## Source matrix {#source-matrix}
+
+| Source                                                                  | Status         | Mechanism                       | Produces                              |
+| ----------------------------------------------------------------------- | -------------- | ------------------------------- | ------------------------------------- |
+| [Slack](/connect-sources/slack)                                   | Live           | Event-driven (no backfill)      | Teammate routing + captured knowledge |
+| [GitHub](/connect-sources/github)                                 | Live           | Webhooks + 90-day backfill      | Work events (PRs, reviews)            |
+| [ClickUp](/connect-sources/clickup)                               | Live           | Webhooks + 90-day backfill      | Work events (tasks)                   |
+| [Linear](/connect-sources/linear)                                 | Live (partial) | Webhooks only, **no backfill**  | Work events (issues)                  |
+| [Google and Microsoft Calendar](/connect-sources/google-calendar) | Live           | Per-user OAuth incremental sync | Work events (meetings)                |
+| Agent sessions (Claude / Cursor / Codex)                                | Live           | Halyard CLI `sync` / `push`     | Knowledge (work outputs)              |
+
+Agent sessions are connected through the [Halyard CLI](/connect-agent/cli), not the Integrations screen — the CLI pushes your AI coding session logs into the knowledge layer.
+
+<Note>
+Notion, Google Drive, email, and more are on the roadmap.
+</Note>
+
+## Pick a source {#pick-a-source}
+
+- **[Slack](/connect-sources/slack)** — the human side of the loop: route questions to teammates and capture their answers as knowledge.
+- **[GitHub](/connect-sources/github)** — PRs and reviews as delivery work events.
+- **[ClickUp](/connect-sources/clickup)** — tasks as work events, with backfill.
+- **[Linear](/connect-sources/linear)** — issues as work events (webhooks only, no history).
+- **[Google and Microsoft Calendar](/connect-sources/google-calendar)** — meetings as work events, synced from each teammate's own calendar.

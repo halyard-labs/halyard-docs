@@ -1,0 +1,40 @@
+---
+title: Codex
+description: Connect Codex to Halyard over MCP by adding the Halyard server to your user-level config.toml.
+---
+
+This connects Codex to the Halyard MCP server so the agent can search knowledge, ask teammates, and capture answers. For developers wiring up a single client.
+
+<Note>
+**Official docs**
+
+- [Codex config reference](https://developers.openai.com/codex/config-reference)
+</Note>
+
+## Configure {#configure}
+
+Add the Halyard server to your user-level Codex config at `~/.codex/config.toml`:
+
+```toml ~/.codex/config.toml
+[mcp_servers.halyard]
+enabled = true
+url = "https://mcp.usehalyard.ai"
+```
+
+<Note>
+The [Halyard CLI](/connect-agent/cli) writes this same user-level config for you.
+</Note>
+
+## Authorize {#authorize}
+
+Restart Codex after editing the config. On its first call to a Halyard tool, Codex opens a browser to authorize against your Halyard account. Approve it once; the bearer token is then attached to every request.
+
+## Verify {#verify}
+
+Ask the agent to identify you and run a search:
+
+```text
+Use Halyard to tell me who I am, then search the knowledge base for our most recent decision.
+```
+
+Expect a `whoami` call returning your user and organization, followed by a `search_knowledge` call. If the tools do not appear, see [Troubleshooting](/reference/troubleshooting).

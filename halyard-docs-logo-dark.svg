@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 48" fill="none">
+  <defs>
+    <style>
+      @font-face {
+        font-family: 'Playfair Display';
+        font-style: normal;
+        font-weight: 400;
+        src: url(data:font/woff2;base64,d09GMgABAAAAAAVcABAAAAAACoQAAAT/AAEz+AAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgVgcKgZgP1NUQVRIAFwRCAqHSIYOATYCJAMcCxAABCAFhTgHIAwHG6YIUVRxwil+HtjG0geDoynhi5U6KlAGNw1mErQFTT7Kazz//2v89rnzvojhFqJJJJNMklVIln4jVdPE6jRSstmwq5xYscxsdaBerhdQ90N06l3FdP1v9gXMZHO+MmYEE9D/ALmw5/+Y6TJxWCkymo5svP6LCOukKpAS2Gg8iyu858dnJ3INfA1EA4bTDO8989IR9yIYB5SIQRGM2mUoevr6/A3Fe6SjQVGDX6PtLmtpkCaiaUYM4e9cGFauieOBf4OG2I7+VxB457cs/pT+o+9Nrv55t9FvlNL33oSsOu40c5PC7mBAp60JdBXUAU21Otk96qjaSPHFrSayaYB6VYEALhW2yVUoRReXjn+Ps1fuAF+cF7Zln6A99weBqvqBbWIihhXmRbFL9AkvOBHg9kNSiRREMy+GSrJJfUAnKpMgoNBhXkwwL+48MGlYGXQeiaGwhL1UPrLr06NVg6qyOmb6/00ZhoILJjFGLgPkmZjQpDqlxHevduxoxhO/IWKYtpwoL1xZ6YHM5O5lfThE48YZCmBxsRMwkbqW9MAwnYtCjex2uxDIC/wo5+Yh+fhlxvkNCMnTy1yUE4pDY4A0avKnIXlCYYRBj51VGqOZujZufISIDa7yG61Pw0mqOH5ZA7aunjkzC0hbJSwZHzcYRuTLspKnueAQoe60L06TQrovNcSpfiTaVTvOCECpVLuATodkBqMfZE05mZwsxDcglTcFX5sCpMm8cUieIDbzTReOUIGnF/ugmA8pgI7jl1PA4KhoIFfw9HqdYWm5EEqdWhAS0tO9ru+Doe77VkJ9WyeRxkUuyjD8j3LjY4DUijTh3PiORMAFREBlQfaD3LwqAYm0g9IKNtASIajOy32QXVARQKxsgAJhB1ZhKNfSBirI2MLIaJQtkKGfUZAXgOAIGGdT2n4up3rwo73QF5xorox3C2NVrDI7GPYHExskCveYZTgKqSvVS7Xw22oKYU8J3Ea3ej18JcV85MUnnVVGpPbHnZil+/N9rCvOAPETYUCNSwV9JCFmFzCg9ksV/SQuZr/xXdVV6djZm0OKJu5FoNxLPPmEqrKNA5vdFruLp5edeaiJZkFIiHlhvAngPk5YUFZTQoEtk4y0HRNAG2rKJrC7AD4Ekf3RQthTYfQXJuh8OolPQtdI0FKUqkXSQiN9mDSkrWkoo3PhXzZJaQFvmRCpv7SBKYGVdXlLHtT7k6iELfNVFIuv5yzW9MpSOmKvo4UQakn8RCsqm5R/q9X6v/Vdgm+FBXdvYiiDKPB1iMAMRRp/yIQCAAFAdH743TwrFcFv+pUjxvwC4JeYhysA/Lbs//nv63+ztsF8iQuDiqr+FXQ/u2D++S0Q8Uc2VCes62sH8qm9ZQf9iKtky0Z++FMw5LVB9yUAhiYuHPNKJ22E7AIq2LEtsuwymdPszsl8sptjaWQPWM0J1qAjuScWxmt8JDBbJhqRyw9j0mjtcqIzhCwinsCBhvoGZtA3AQu9U5BCHJLIgs5ENoMpurVadBIWDTp94HIIdBYbqo9wymGwLfX08ERxykXpoulUPTQWuAKwIsBjIZN785DUqWxoQz44hT6xIKrFA4ygX+k0H3rlBnV18xHWeoRuR8PnjA1ukLIMdPeRPrJyXXi3Mp3MhA6mzz3vRDL97pVBXOcIzmOQo0f+sHcBPGRaSQoR7fOEnoykiQF9Z/Pi4jf5v3+tCgAAAA==) format('woff2');
+      }
+    </style>
+  </defs>
+  <rect width="48" height="48" rx="6" fill="#1C1A16"/>
+  <path d="M 18.000,24.750 Q 18.000,22.500 16.821,24.416 L 7.179,40.085 Q 6.000,42.000 8.250,42.000 L 15.750,42.000 Q 18.000,42.000 18.000,39.750 Z" fill="#E8DFD0" opacity="0.8"/>
+  <path d="M 42.000,8.250 Q 42.000,6.000 40.808,7.908 L 20.693,40.092 Q 19.500,42.000 21.750,42.000 L 39.750,42.000 Q 42.000,42.000 42.000,39.750 Z" fill="#E8DFD0"/>
+  <text x="64" y="34" font-family="'Playfair Display', Georgia, serif" font-size="29" font-weight="400" fill="#E8DFD0">Halyard</text>
+</svg>

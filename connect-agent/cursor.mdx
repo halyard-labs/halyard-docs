@@ -1,0 +1,62 @@
+---
+title: Cursor
+description: Connect Cursor to Halyard by installing the Halyard plugin, or by adding the Halyard server to your project's .cursor/mcp.json.
+---
+
+This connects Cursor to the Halyard MCP server so the agent can search knowledge, ask teammates, and capture answers. The plugin is the recommended path — it ships the MCP server plus the skills and an always-on rule that teach the agent _when_ to search, ask, and log. Manual MCP config gives you the tools only.
+
+<Note>
+**Official docs**
+
+- [Cursor plugin docs](https://cursor.com/docs/plugins)
+- [Cursor MCP docs](https://cursor.com/docs/mcp)
+</Note>
+
+## Option 1: Install the Halyard plugin (recommended) {#option-1-install-the-halyard-plugin-recommended}
+
+Install **Halyard** from the [Cursor Marketplace](https://cursor.com/marketplace) — search for "Halyard".
+
+The plugin installs:
+
+- The **`org-kb` MCP server** (`mcp.usehalyard.ai`) — search, ask-expert, and knowledge-capture tools
+- **Six skills** — `gather-context`, `ask-for-help`, `log-work`, `review-work`, `triage-knowledge`, `mark-terms`
+- A **`knowledge-first` rule** that orients every session toward the knowledge base: search before substantive work, capture outcomes after
+
+You can also install straight from the repository before (or without) the marketplace listing:
+
+```bash
+git clone https://github.com/halyard-labs/claude-plugin-marketplace
+ln -s "$(pwd)/claude-plugin-marketplace/plugins/halyard" ~/.cursor/plugins/local/halyard
+```
+
+## Option 2: Manual MCP config {#option-2-manual-mcp-config}
+
+Add the Halyard server to your project's `.cursor/mcp.json`:
+
+```json .cursor/mcp.json
+{
+  "mcpServers": {
+    "halyard": {
+      "url": "https://mcp.usehalyard.ai"
+    }
+  }
+}
+```
+
+<Note>
+The [Halyard CLI](/connect-agent/cli) upserts the `halyard` entry and preserves any other servers you already have in this file.
+</Note>
+
+## Authorize {#authorize}
+
+Reload Cursor after installing the plugin or editing the config. On its first call to a Halyard tool, Cursor opens a browser to authorize against your Halyard account. Approve it once; the bearer token is then attached to every request.
+
+## Verify {#verify}
+
+Ask the agent to identify you and run a search:
+
+```text
+Use Halyard to tell me who I am, then search the knowledge base for our most recent decision.
+```
+
+Expect a `whoami` call returning your user and organization, followed by a `search_knowledge` call. If the tools do not appear, see [Troubleshooting](/reference/troubleshooting).

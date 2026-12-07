@@ -1,0 +1,29 @@
+---
+title: Pick your client
+description: Connect any MCP client to Halyard with one shared server block, then choose your client for the exact steps.
+---
+
+Connecting an agent means pointing an MCP client at Halyard's server so the agent can run the loop — search what your organization already knows, ask a teammate on a knowledge-base miss, and capture the answer for the next agent. Halyard is the same layer for every client; only the configuration format differs.
+
+Every client connects to the same HTTP MCP server:
+
+```json
+{ "type": "http", "url": "https://mcp.usehalyard.ai" }
+```
+
+OAuth happens on first use: the client opens a browser to authorize against your Halyard account, and the bearer token is then attached to every request. You do not paste an API key into the config.
+
+## Choose your client {#choose-your-client}
+
+| Client                                                    | What you'll configure                                             |
+| --------------------------------------------------------- | ----------------------------------------------------------------- |
+| [Claude Code](/connect-agent/claude-code)           | Plugin install or `claude mcp add`, plus repo rollout             |
+| [Claude desktop app](/connect-agent/claude-desktop) | Add the plugin marketplace from the Customize panel               |
+| [Codex](/connect-agent/codex)                       | `~/.codex/config.toml` `[mcp_servers.halyard]`                    |
+| [Cursor](/connect-agent/cursor)                     | Halyard plugin from the Cursor Marketplace, or `.cursor/mcp.json` |
+| [OpenCode](/connect-agent/opencode)                 | `opencode.json` `mcp.halyard` (manual config)                     |
+| [Other MCP clients](/connect-agent/other-clients)   | Claude Desktop, Windsurf, and the generic server block            |
+
+Prefer to scaffold every client at once? The [Halyard CLI](/connect-agent/cli) writes these configs for you and can sync your coding-session logs back to Halyard.
+
+For transport, OAuth discovery, and per-request context, see the [MCP server reference](/reference/mcp-server).
