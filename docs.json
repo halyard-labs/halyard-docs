@@ -4,9 +4,18 @@
   "name": "Halyard",
   "description": "Connect AI agents to Halyard over MCP, route questions to the right teammate, and turn answers into reusable organizational knowledge.",
   "colors": {
-    "primary": "#8B6914",
-    "light": "#FDE047",
-    "dark": "#8B6914"
+    "primary": "#000000",
+    "light": "#F7F7F2",
+    "dark": "#000000"
+  },
+  "background": {
+    "color": {
+      "light": "#F7F7F2",
+      "dark": "#111111"
+    }
+  },
+  "fonts": {
+    "family": "Geist"
   },
   "logo": {
     "light": "/halyard-docs-logo-light.svg",

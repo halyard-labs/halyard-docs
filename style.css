@@ -1,0 +1,19 @@
+/* Mintlify uses a separate background layer for the navbar button. */
+#topbar-cta-button {
+  --halyard-button-background: #000000;
+  --halyard-button-text: #f7f7f2;
+}
+
+.dark #topbar-cta-button {
+  --halyard-button-background: #f7f7f2;
+  --halyard-button-text: #000000;
+}
+
+#topbar-cta-button a > span {
+  background-color: var(--halyard-button-background);
+}
+
+#topbar-cta-button a > div,
+#topbar-cta-button a > div > * {
+  color: var(--halyard-button-text);
+}
